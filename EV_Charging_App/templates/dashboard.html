@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="dashboard-v2">
+    <aside class="left-col">
+      <div class="panel">
+        <h3>Select Location</h3>
+        <select id="locationSelect">
+          <option value="">-- Choose Location --</option>
+          {% for loc in locations %}
+            <option value="{{ loc.id }}">{{ loc.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="panel info">
+        <h4>Legend</h4>
+        <div class="legend-row"><span class="dot green"></span> Available</div>
+        <div class="legend-row"><span class="dot red"></span> Occupied</div>
+        <div class="legend-row"><span class="dot yellow"></span> Charging</div>
+      </div>
+    </aside>
+
+    <section class="center-col">
+      <div class="panel map-header"><h3>Charging Bay Map</h3></div>
+      <div id="bayMap" class="bay-map">
+        <!-- cards inserted by JS -->
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="panel booking-panel" id="bookingPanel">
+        <h3>Book Slot</h3>
+        <div class="selected-bay" id="selectedBay">No bay selected</div>
+
+        <label>Vehicle Type</label>
+        <select id="vehicleType">
+          <option>Car</option>
+          <option>SUV</option>
+          <option>Bike</option>
+          <option>Bus</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input type="date" id="bookingDate">
+          </div>
+        </div>
+
+        <label>Time Slots</label>
+        <div id="timeSlots" class="time-grid"></div>
+
+        <label>Duration</label>
+        <select id="durationSelect">
+          <option value="30">30 mins</option>
+          <option value="60">1 hour</option>
+          <option value="90">1.5 hours</option>
+          <option value="120">2 hours</option>
+          <option value="180">3 hours</option>
+        </select>
+
+        <button id="confirmBtn" class="btn" disabled>Confirm Booking</button>
+      </div>
+      <!-- Booking confirmation container -->
+      <div id="bookingSuccess" class="panel booking-success hidden" role="status" aria-live="polite">
+        <h3>Booking Confirmed Successfully ✅</h3>
+        <p id="successText">Your booking has been confirmed.</p>
+        <div class="success-actions">
+          <button id="closeSuccess" class="btn ghost">Close</button>
+          <a id="viewBooking" class="btn" href="#">View Bookings</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Dashboard v2 JS handled in /static/js/script.js
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const locSelect = document.getElementById('locationSelect');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDate').setAttribute('min', today);
+
+      locSelect.addEventListener('change', ()=>{
+        const loc = locSelect.value;
+        if(!loc) return;
+        fetch(`/api/bays?location=${loc}`, {credentials: 'same-origin'})
+          .then(r=>{ if(!r.ok) throw new Error('Failed to load bays (authentication required)'); return r.json(); })
+          .then(renderBays)
+          .catch(e=>{console.error(e); alert(e.message)});
+      });
+
+      // initialize time slots UI
+      window.initDashboardV2 && window.initDashboardV2();
+    });
+
+  </script>
+
+{% endblock %}

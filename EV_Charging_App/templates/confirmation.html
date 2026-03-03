@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card confirm-card">
+    <h2>Booking Confirmed Successfully ✅</h2>
+    <p>Your booking ID: <strong>{{ booking.id }}</strong></p>
+    <a class="btn" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+  </div>
+{% endblock %}

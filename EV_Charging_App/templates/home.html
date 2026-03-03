@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Charge Forward. Drive Clean.</h1>
+      <p>Find and book EV charging slots near you — fast, reliable, professional.</p>
+      <div class="cta">
+        {% if session.get('user_id') %}
+          <a class="btn" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+        {% else %}
+          <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+          <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

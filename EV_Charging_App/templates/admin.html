@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="admin-page">
+    <h2>Admin Dashboard</h2>
+    <div class="stats">
+      <div class="stat">Total Bookings: <strong>{{ total }}</strong></div>
+      <div class="stat">Active Bookings: <strong>{{ active }}</strong></div>
+      <div class="stat">Total Revenue: <strong>₹{{ revenue }}</strong></div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>User</th><th>Slot</th><th>Date</th><th>Time</th><th>Duration (mins)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.username }}</td>
+              <td>{{ b.bay_name }}</td>
+              <td>{{ b.date }}</td>
+              <td>{{ b.start_time }}</td>
+              <td>{{ b.duration }}</td>
+              <td>{{ b.status }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

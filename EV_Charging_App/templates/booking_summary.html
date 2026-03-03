@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card summary-card">
+    <h2>Booking Summary</h2>
+    <ul class="summary-list">
+      <li><strong>Booking ID:</strong> {{ booking.id }}</li>
+      <li><strong>Slot:</strong> {{ booking.bay_id }}</li>
+      <li><strong>Connector:</strong> {{ booking.connector_type }}</li>
+      <li><strong>Power:</strong> {{ booking.power_rating }} kW</li>
+      <li><strong>Date:</strong> {{ booking.date }}</li>
+      <li><strong>Start Time:</strong> {{ booking.start_time }}</li>
+      <li><strong>Duration:</strong> {{ (booking.duration_mins/60)|round(2) }} hours</li>
+      <li><strong>Vehicle:</strong> {{ booking.vehicle_type }}</li>
+      <li><strong>Estimated Cost:</strong> ₹{{ booking.cost }}</li>
+    </ul>
+
+    <form method="post" action="{{ url_for('confirm', booking_id=booking.id) }}">
+      <button class="btn" type="submit">Confirm</button>
+      <a class="btn ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
